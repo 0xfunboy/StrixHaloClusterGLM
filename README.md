@@ -15,12 +15,17 @@
   <a href="#documentation">Documentation</a>
 </p>
 
-HaloClu brings local AI chat, Pi-powered development and model operations into
-one focused workspace. Built for paired AMD Strix Halo systems, it combines
-distributed inference with a lightweight Go gateway and a clean browser interface.
+# HaloClu · GLM on two Strix Halo nodes
 
-Discuss a problem, attach your files, continue in a coding workspace and review
-the changes. Manage model downloads and monitor both machines from the same place.
+This is the original HaloClu deployment for GLM5.3 Flash. Two AMD Strix Halo
+machines run inference together. A Go gateway connects the model to browser
+chat, Pi coding workspaces, model downloads and live telemetry.
+
+For the current agent harness, see [yed1z](https://github.com/0xfunboy/yed1z).
+For the GLM installation, start with the [model profile](model-profile.json)
+and [reference deployment](docs/REFERENCE_DEPLOYMENT.md). The
+[model boundary](docs/reorganization/MODEL_BOUNDARY.md) explains which
+parts of the gateway are shared with other deployments.
 
 ## At a glance
 
@@ -142,7 +147,13 @@ Available operations include API smoke checks, coding throughput, the reference
 speed workload and context diagnostics. Each run has an explicit start,
 progress reporting and retained results.
 
-[Benchmark guide](benchmarks/README.md) · [Qualification results](QUALIFICATION.md)
+The original coding workflow completed ten small C++ repository tasks.
+Nine passed on the first attempt and one needed a repair. Those checks
+predate the Pi integration and cover only the recorded tasks. The
+[qualification record](QUALIFICATION.md) keeps the failures and limits
+alongside the successful runs.
+
+[Benchmark guide](benchmarks/README.md) · [Reference workload](docs/REFERENCE_DEPLOYMENT.md)
 
 ## Cluster
 
@@ -223,7 +234,6 @@ docs/          Product and technical guides
 
 See [Contributing](CONTRIBUTING.md) for the development workflow.
 
-Original project code is public; its license is pending selection.
 [Third-party notices](THIRD_PARTY_NOTICES.md) cover external components.
 
 ## Licensing
